@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f2;
+  font-family: "Hiragino Sans", "Yu Gothic", "Helvetica Neue", Arial, sans-serif;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 40px 40px;
+}
+
+/* ---------- グリッド盤面 ---------- */
+
+.board-wrap {
+  position: relative;
+  width: 540px;
+  height: 450px;
+  margin-bottom: 70px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 90px);
+  grid-template-rows: repeat(5, 90px);
+  width: 540px;
+  height: 450px;
+  border-left: 2px solid #000;
+  border-top: 2px solid #000;
+  position: relative;
+  z-index: 2;
+}
+
+.cell {
+  position: relative;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  background: #f2f2f2;
+}
+
+.cell.selectable {
+  cursor: pointer;
+}
+
+.cell.selectable:hover {
+  background: #e6e6e6;
+}
+
+.cell .fill {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.cell.filled .fill {
+  opacity: 1;
+}
+
+.cell.shrink .fill {
+  transform: scale(0.55);
+  transition: transform 0.4s ease;
+}
+
+.cell.selected {
+  outline: 4px solid #ffd400;
+  outline-offset: -4px;
+  z-index: 3;
+}
+
+.mirror-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mirror-svg line {
+  stroke: #000;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.tick-mark {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.tick-mark line {
+  stroke: #000;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* ---------- 矢印 ---------- */
+
+.arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 1;
+}
+
+.arrow-in {
+  left: 45px;
+  top: 452px;
+  transform: translate(-15px, 0);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 24px solid #000;
+}
+
+.arrow-out {
+  left: 542px;
+  top: 315px;
+  transform: translate(0, -15px);
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 24px solid #000;
+}
+
+/* ---------- レーザー描画 ---------- */
+
+.laser-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.laser-svg polyline.laser-beam {
+  fill: none;
+  stroke: #ff2d2d;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 4px rgba(255, 45, 45, 0.7));
+}
+
+/* ---------- 下部の操作ボタン ---------- */
+
+.controls {
+  display: flex;
+  width: 540px;
+  padding-left: 90px;
+  margin-bottom: 20px;
+}
+
+.ctrl-btn {
+  width: 90px;
+  height: 90px;
+  border: 2px solid #000;
+  margin-left: -2px;
+  background: #f2f2f2;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.ctrl-btn:first-child {
+  margin-left: 0;
+}
+
+.ctrl-btn:hover {
+  background: #e6e6e6;
+}
+
+.ctrl-btn:active {
+  background: #d8d8d8;
+}
+
+.ctrl-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ctrl-btn svg line {
+  stroke: #000;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+#btn-reset svg path {
+  stroke: #000;
+  stroke-width: 6;
+  fill: none;
+}
+
+#btn-reset svg polygon {
+  fill: #000;
+}
+
+/* ---------- クリア画像 ---------- */
+
+.clear-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.clear-img {
+  max-width: 80vw;
+  max-height: 80vh;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.clear-img.show {
+  opacity: 1;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="board-wrap">
+      <div id="grid" class="grid"></div>
+      <div class="arrow arrow-in"></div>
+      <div class="arrow arrow-out"></div>
+      <svg id="laser-svg" class="laser-svg"></svg>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="btn-reset" title="はじめから やり直す">
+        <svg viewBox="0 0 90 90">
+          <path d="M 62 22 A 24 24 0 1 1 40 16" fill="none"/>
+          <polygon points="40,6 40,26 58,17"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn" id="btn-remove" title="鏡を除去する">
+        <svg viewBox="0 0 90 90"><line x1="20" y1="18" x2="70" y2="72"/><line x1="70" y1="18" x2="20" y2="72"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btn-backslash" title="「\」の鏡を置く">
+        <svg viewBox="0 0 90 90"><line x1="20" y1="18" x2="70" y2="72"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btn-slash" title="「/」の鏡を置く">
+        <svg viewBox="0 0 90 90"><line x1="20" y1="72" x2="70" y2="18"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div id="clear-overlay" class="clear-overlay">
+    <img id="clear-img" src="J CLEAR.jpg" alt="J CLEAR" class="clear-img">
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
